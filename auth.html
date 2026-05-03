@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Content Repurposer – Sign In</title>
+  <meta name="description" content="Sign in to AI Content Repurposer to transform your ideas into viral content for YouTube, Instagram, and Threads." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/auth.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-canvas">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Auth Container -->
+  <div class="auth-wrapper">
+    <!-- Brand Side -->
+    <div class="brand-side">
+      <div class="brand-content">
+        <div class="logo-mark">
+          <span class="logo-icon">✦</span>
+        </div>
+        <h1 class="brand-title">AI Content <br/><span class="gradient-text">Repurposer</span></h1>
+        <p class="brand-tagline">Transform one idea into a week's worth of platform-ready content — in seconds.</p>
+
+        <div class="feature-pills">
+          <div class="pill" style="--delay:0s">
+            <span class="pill-icon">▶</span> YouTube Scripts
+          </div>
+          <div class="pill" style="--delay:0.1s">
+            <span class="pill-icon">◈</span> Instagram Captions
+          </div>
+          <div class="pill" style="--delay:0.2s">
+            <span class="pill-icon">◉</span> Threads Posts
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-num">10x</span>
+            <span class="stat-label">Faster</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">3</span>
+            <span class="stat-label">Platforms</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">Ideas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Side -->
+    <div class="form-side">
+      <div class="form-card">
+        <!-- Tab Switcher -->
+        <div class="tab-switcher">
+          <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+          <button class="tab-btn" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+          <div class="tab-indicator" id="tab-indicator"></div>
+        </div>
+
+        <!-- Login Form -->
+        <form class="auth-form active" id="form-login" onsubmit="handleLogin(event)">
+          <div class="form-header">
+            <h2>Welcome back</h2>
+            <p>Sign in to your account to continue</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="login-email">Email</label>
+            <div class="field-wrap">
+              <span class="field-icon">✉</span>
+              <input type="email" id="login-email" class="field-input" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="login-password">Password</label>
+            <div class="field-wrap">
+              <span class="field-icon">🔒</span>
+              <input type="password" id="login-password" class="field-input" placeholder="••••••••" required autocomplete="current-password" />
+              <button type="button" class="toggle-pw" onclick="togglePassword('login-password', this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error" class="error-msg hidden"></div>
+
+          <button type="submit" class="btn-primary" id="login-btn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+
+          <p class="switch-text">Don't have an account? <button type="button" class="link-btn" onclick="switchTab('signup')">Sign up free</button></p>
+        </form>
+
+        <!-- Signup Form -->
+        <form class="auth-form" id="form-signup" onsubmit="handleSignup(event)">
+          <div class="form-header">
+            <h2>Create account</h2>
+            <p>Start repurposing your content with AI</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="signup-name">Full Name</label>
+            <div class="field-wrap">
+              <span class="field-icon">👤</span>
+              <input type="text" id="signup-name" class="field-input" placeholder="John Doe" required autocomplete="name" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="signup-email">Email</label>
+            <div class="field-wrap">
+              <span class="field-icon">✉</span>
+              <input type="email" id="signup-email" class="field-input" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="signup-password">Password</label>
+            <div class="field-wrap">
+              <span class="field-icon">🔒</span>
+              <input type="password" id="signup-password" class="field-input" placeholder="Min. 8 characters" required autocomplete="new-password" />
+              <button type="button" class="toggle-pw" onclick="togglePassword('signup-password', this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="strength-bar" id="strength-bar">
+              <div class="strength-fill" id="strength-fill"></div>
+            </div>
+            <span class="strength-label" id="strength-label"></span>
+          </div>
+
+          <div id="signup-error" class="error-msg hidden"></div>
+          <div id="signup-success" class="success-msg hidden"></div>
+
+          <button type="submit" class="btn-primary" id="signup-btn">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+
+          <p class="switch-text">Already have an account? <button type="button" class="link-btn" onclick="switchTab('login')">Sign in</button></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

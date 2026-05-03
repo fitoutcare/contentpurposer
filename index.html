@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Content Repurposer – Turn Ideas Into Viral Content</title>
+  <meta name="description" content="Transform any idea into platform-ready content for YouTube, Instagram, and Threads using AI. Save time, grow faster." />
+  <script>
+    // Redirect to auth if not logged in, else to app
+    const user = localStorage.getItem('acr_user');
+    if (user) {
+      window.location.href = 'app.html';
+    } else {
+      window.location.href = 'auth.html';
+    }
+  </script>
+</head>
+<body></body>
+</html>
